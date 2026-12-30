@@ -1,0 +1,70 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap">
+<style>
+  body {
+    background: #f3c375;
+        font-family:Outfit, Arial;
+    color: #0d1f23;
+    padding: 24px;
+  }
+    #consejo {
+    font-size: 48px;
+    font-weight: 600;
+    margin: 0;
+  
+  #olvides {
+    background: #d66f29;
+    padding: 16px;
+    border-radius: 18px;
+    font-size: 24px;
+  }
+
+  #olvides:empty {
+    display: none;
+  }
+  }
+</style>
+<h1 id="saludo"></h1>
+<h2>¿Qué me pongo hoy?</h2>
+<p id="consejo"></p>
+<p id="olvides"></p>
+<script type="module">
+  const nombre = "Estefi";
+  document.getElementById("saludo").textContent = "¡Hola, " + nombre + "!";
+
+  const respuesta = await fetch("https://api.open-meteo.com/v1/forecast?latitude=-34.61&longitude=-58.38&hourly=apparent_temperature&timezone=auto");
+  const datos = await respuesta.json();
+   const horas = datos.hourly.apparent_temperature;
+   const sale = 14;
+  const vuelve = 26;
+
+  const afuera = horas.slice(sale, vuelve + 1);
+  const maxima = Math.max(...afuera);
+  const minima = Math.min(...afuera);
+  const amplitud = maxima - minima;
+  const temperatura = (maxima + minima) / 2;
+
+    let consejo = "Ropa muy abrigada";
+      let fondo = "#92c4c6";
+        let olvides = "";
+    
+
+  if (temperatura >= 27) {
+    consejo = "Ropa muy liviana";
+        fondo = "#f3c375";
+  } else if (temperatura >= 20) {
+    consejo = "Ropa liviana";
+        fondo = "#f3c375";
+    } else if (temperatura >= 12) {
+    consejo = "Ropa abrigada";
+  }
+  if (amplitud >= 6 && maxima >= 20 && minima < 20) {
+    consejo = "Ropa liviana y algo para después";
+        olvides = "No te olvides el abrigo, aunque al salir no haga falta";
+    }
+
+  document.getElementById("consejo").textContent = consejo;
+  document.body.style.background = fondo;
+    document.getElementById("olvides").textContent = olvides;
+</script>
